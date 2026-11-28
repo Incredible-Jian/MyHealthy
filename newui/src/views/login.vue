@@ -1,6 +1,13 @@
 <template>
   <div class="login">
+    <section class="login-intro" aria-label="MyHealthy 平台介绍">
+      <span class="intro-brand">MyHealthy</span>
+      <h1>健康记录与服务协作</h1>
+      <p>在一个入口查看健康趋势、管理档案并联系健康师。</p>
+      <span class="intro-services">健康监测 · 档案随访 · 在线咨询</span>
+    </section>
     <el-form ref="loginRef" :model="loginForm" :rules="loginRules" class="login-form">
+      <div class="mh-wordmark">MyHealthy</div>
       <h3 class="title">{{ title }}</h3>
       <el-form-item prop="username">
         <el-input
@@ -170,20 +177,22 @@ getCookie()
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100%;
-  background-image: url("../assets/images/login-background.jpg");
+  min-height: 100dvh;
+  padding: 24px 16px 56px;
+  background-image: var(--mh-auth-background);
   background-size: cover;
 }
 .title {
   margin: 0px auto 30px auto;
   text-align: center;
-  color: #707070;
+  color: var(--mh-ink);
 }
 
 .login-form {
-  border-radius: 6px;
-  background: #ffffff;
-  width: 400px;
+  border-radius: 20px;
+  background: var(--el-bg-color-overlay);
+  width: min(100%, 420px);
+  box-shadow: 0 24px 64px rgba(9, 39, 33, .28);
   padding: 25px 25px 5px 25px;
   z-index: 1;
   .el-input {
@@ -230,10 +239,66 @@ getCookie()
 }
 
 html.dark .login {
-  background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url("../assets/images/login-background.jpg");
+  background-image: var(--mh-auth-background);
   .login-form {
     background: var(--el-bg-color-overlay) !important;
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
   }
+}
+ .login {
+  gap: clamp(28px, 8vw, 128px);
+  padding-inline: clamp(20px, 6vw, 96px);
+}
+.login-intro {
+  width: min(46vw, 530px);
+  color: #f3fffa;
+}
+.intro-brand {
+  display: inline-block;
+  font-weight: 750;
+  letter-spacing: .06em;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #93d7bd;
+}
+.login-intro h1 {
+  margin: 24px 0 14px;
+  font-size: clamp(34px, 4vw, 60px);
+  line-height: 1.16;
+  letter-spacing: -.025em;
+}
+.login-intro p {
+  max-width: 410px;
+  line-height: 1.75;
+  font-size: 17px;
+  color: #e2f5ec;
+}
+.intro-services {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 10px 14px;
+  border: 1px solid #a7d6c388;
+  border-radius: 999px;
+  color: #edf9f4;
+  font-size: 14px;
+}
+.login-form {
+  flex-shrink: 0;
+  padding: clamp(22px, 4vw, 38px);
+}
+@media (max-width: 850px) {
+  .login { flex-direction: column; gap: 20px; justify-content: center; }
+  .login-intro { width: min(100%, 420px); }
+  .login-intro h1 { font-size: 30px; margin-block: 10px; }
+  .login-intro p { font-size: 14px; margin: 0; }
+  .intro-services { display: none; }
+  .login .el-login-footer { position: static; height: auto; line-height: 1.4; }
+}
+.mh-wordmark {
+  margin: 8px 0 10px;
+  text-align: center;
+  color: var(--mh-ink);
+  font-size: 27px;
+  font-weight: 750;
+  letter-spacing: .3px;
 }
 </style>

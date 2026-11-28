@@ -1,6 +1,7 @@
 <template>
   <div class="register">
     <el-form ref="registerRef" :model="registerForm" :rules="registerRules" class="register-form">
+      <div class="mh-wordmark">MyHealthy</div>
       <h3 class="title">{{ title }}</h3>
       <el-form-item prop="username">
         <el-input 
@@ -159,20 +160,22 @@ getCode()
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100%;
-  background-image: url("../assets/images/login-background.jpg");
+  min-height: 100dvh;
+  padding: 24px 16px 56px;
+  background-image: var(--mh-auth-background);
   background-size: cover;
 }
 .title {
   margin: 0px auto 30px auto;
   text-align: center;
-  color: #707070;
+  color: var(--mh-ink);
 }
 
 .register-form {
-  border-radius: 6px;
-  background: #ffffff;
-  width: 400px;
+  border-radius: 20px;
+  background: var(--el-bg-color-overlay);
+  width: min(100%, 420px);
+  box-shadow: 0 24px 64px rgba(9, 39, 33, .28);
   padding: 25px 25px 5px 25px;
   .el-input {
     height: 40px;
@@ -215,5 +218,13 @@ getCode()
 .register-code-img {
   height: 40px;
   padding-left: 12px;
+}
+.mh-wordmark {
+  margin: 8px 0 10px;
+  text-align: center;
+  color: var(--mh-ink);
+  font-size: 27px;
+  font-weight: 750;
+  letter-spacing: .3px;
 }
 </style>

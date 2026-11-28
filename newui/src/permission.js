@@ -59,6 +59,9 @@ router.beforeEach(async (to, from) => {
         return { path: '/' }
       }
     }
+    if (to.path === '/health-home' && useUserStore().roles.includes('healthyperson')) {
+      return { path: '/health-practitioner', replace: true }
+    }
     return true
   } else {
     // 没有token

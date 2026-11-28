@@ -1,0 +1,12 @@
+
+:root {
+  --mh-ink: #183e35;
+  --mh-canvas: #eff6f3;
+  --mh-auth-background:
+    radial-gradient(ellipse at 15% 10%, #83b8a4 0, transparent 46%),
+    radial-gradient(ellipse at 90% 85%, #247568 0, transparent 45%),
+    linear-gradient(140deg, #245f53, #0b302a 68%, #102e2a);
+}
+html.dark { --mh-ink: #dbeee8; --mh-canvas: #122420; }
+body { background-color: var(--mh-canvas); }
+#app :focus-visible { outline: 2px solid #3c9178; outline-offset: 3px; }

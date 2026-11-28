@@ -1,0 +1,46 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam shadowing false
+skinparam componentBackgroundColor #E4F3ED
+skinparam componentBorderColor #2F7462
+title MyHealthy 系统总体架构
+left to right direction
+actor "患者 / 健康师" as users
+actor "管理员" as admin
+node "浏览器" {
+ component "业务端 Vue 3\n18082" as web
+ component "管理端 Vue 3\n18081" as console
+}
+node "应用服务 18080" {
+ component "Spring Boot REST / WebSocket\nSpring Security 鉴权" as api
+ component "业务服务 / 事务" as service
+ component "MyBatis 数据访问" as mapper
+ component "外部服务适配" as adapter
+}
+node "Docker Compose 基础依赖" {
+ database "MySQL" as db
+ component "Redis" as redis
+ queue "RabbitMQ" as mq
+}
+cloud "外部平台" {
+ component "Coze 教学与报告助手" as coze
+ component "Qwen 图文识别 / 文字生图" as qwen
+ component "支付宝沙箱" as pay
+}
+users --> web
+admin --> console
+web --> api : HTTP / WebSocket
+console --> api : HTTP
+api --> service
+service --> mapper
+mapper --> db : 读写业务记录
+service --> redis : 缓存 / 库存准入
+service --> mq : 异步事件
+service --> adapter
+adapter --> coze : HTTPS / SSE
+adapter --> qwen : HTTPS / 文本与图片
+adapter --> pay : HTTPS / 签名请求
+pay --> api : 支付异步通知
+@enduml
+

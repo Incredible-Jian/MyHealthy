@@ -176,7 +176,7 @@ onBeforeUnmount(() => {
 .lock-container {
   position: fixed;
   inset: 0;
-  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  background: var(--mh-auth-background);
   display: flex;
   flex-direction: column;
   align-items: center;
